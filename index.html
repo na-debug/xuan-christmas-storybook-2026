@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f24">
+<title>A Christmas story</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#080f24;color:#fff5df;font-family:Georgia,'Times New Roman',serif}button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible{outline:2px solid #ffe0a1;outline-offset:4px}button:disabled{opacity:.42;cursor:default}#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,10,26,.76),rgba(5,10,26,.12) 48%,transparent 75%),linear-gradient(0deg,rgba(5,10,26,.6),transparent 24%)}#top{position:fixed;top:max(16px,env(safe-area-inset-top));left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);display:flex;align-items:center;justify-content:space-between;z-index:5;pointer-events:none}.brand,.sound,.eyebrow,.step{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.19em;text-transform:uppercase}.brand{color:#ead5a5;display:flex;gap:10px;align-items:center}.brand i{font-style:normal;font-size:23px}.sound,.quiet{pointer-events:auto;background:rgba(10,20,41,.68);border:1px solid #bfa47766;border-radius:30px;padding:10px 15px;color:#f4dfb5}.sound{letter-spacing:.08em}.sound[aria-pressed=true]{color:#b6bdce}#ui{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;padding:80px clamp(20px,7vw,110px) 70px;z-index:2}.panel{pointer-events:auto;width:min(460px,100%);animation:arrive .65s ease both;max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#a68c60 transparent}.eyebrow{color:#eacb8b;margin:0 0 15px;line-height:1.5}.script{font-family:'Segoe Script','Brush Script MT','Lucida Handwriting',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.055em;line-height:1.08;color:#ffe3a6;text-shadow:0 0 32px #f1ae6350;margin:0 0 18px;font-size:clamp(38px,5.6vw,84px);overflow-wrap:anywhere}.copy{color:#eee5d6;font-size:clamp(16px,1.5vw,21px);line-height:1.65;margin:0 0 22px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#ffe4a5,#e6ae61);border:1px solid #ffe0a0;color:#291c14;border-radius:30px;padding:13px 23px;font-weight:bold;box-shadow:0 5px 25px #d89a4a30;min-height:46px}.primary:hover{filter:brightness(1.09)}.step{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:clamp(20px,4vw,64px);color:#d5c6ab;z-index:4;display:flex;gap:10px;align-items:center}.dots{display:flex;gap:5px}.dot{width:6px;height:6px;border-radius:50%;background:#817c79}.dot.on{background:#ffda8b;box-shadow:0 0 10px #ffc46c}.hint{position:fixed;right:clamp(16px,4vw,64px);bottom:max(18px,env(safe-area-inset-bottom));font:11px Arial,sans-serif;letter-spacing:.08em;color:#d5c6ab;z-index:3}.center{justify-content:center;text-align:center}.center .panel{width:min(540px,100%)}body[data-scene=letters] #veil,body[data-scene=gift] #veil,body[data-scene=final] #veil{background:linear-gradient(0deg,#050b1dbb,transparent 75%)}.card{background:linear-gradient(150deg,rgba(14,28,52,.94),rgba(12,20,39,.91));border:1px solid #c8a76a75;border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 16px 60px #0005;backdrop-filter:blur(10px)}.card .script{font-size:clamp(32px,4vw,54px)}.actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}.choices{display:grid;gap:9px;margin:16px 0}.choice{border:1px solid #bfa47780;background:#17243eaa;border-radius:14px;padding:12px;color:#f7e5bf;text-align:left;min-height:44px}.choice.done{border-color:#88bdac;color:#b8e2ce}.envelope{display:block;position:relative;width:150px;height:94px;margin:0 auto 16px;border:0;background:#a43746;border-radius:4px;perspective:650px;box-shadow:0 8px 22px #0005;overflow:visible}.envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(30deg,#c65a60,#a53d4b);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}.flap{position:absolute;inset:0;background:#e08276;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .7s ease;backface-visibility:hidden}.seal{position:absolute;left:calc(50% - 13px);top:42%;width:26px;height:26px;border-radius:50%;background:#e8b962;color:#71343a;display:grid;place-items:center;box-shadow:0 2px 6px #0005;transition:opacity .2s}.opened .flap{transform:rotateX(180deg)}.opened .seal{opacity:0}.letter-paper{background:#fff1d6;color:#34283a;border-radius:8px;padding:18px 20px;margin-top:12px;transform-origin:bottom;animation:paper .7s ease both;text-align:left;line-height:1.65;font-size:clamp(16px,2vw,20px);overflow-wrap:anywhere;white-space:pre-wrap;min-height:80px}.letter-paper[hidden]{display:none}.small{font:12px/1.5 Arial,sans-serif;color:#dfd0b4}.error{background:#17243e;padding:20px;border-radius:14px}.loader{position:fixed;inset:0;display:grid;place-items:center;background:#080f24;z-index:10;color:#ffe0a1}.loader[hidden]{display:none}@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes paper{from{opacity:0;transform:translateY(20px) scaleY(.75)}to{opacity:1;transform:none}}
+@media(max-width:700px){#veil{background:linear-gradient(0deg,#050b1deb,transparent 65%)}#ui{align-items:flex-end;padding:65px 18px 58px}.panel{width:100%}.script{font-size:clamp(38px,10vw,60px)}.copy{font-size:16px;margin-bottom:14px;line-height:1.5}.eyebrow{margin-bottom:8px}.center{align-items:center;padding:62px 14px 48px}.hint{display:none}.brand{font-size:9px;letter-spacing:.12em}.sound{font-size:9px;padding:8px 10px}.card{padding:16px}.envelope{width:110px;height:68px;margin-bottom:10px}.letter-paper{padding:13px 15px;font-size:16px;line-height:1.5}.card .script{margin-bottom:10px}.step{font-size:9px}.actions{margin-top:10px}}@media(max-height:510px){#ui{padding-top:50px;padding-bottom:35px}.card{padding:12px}.envelope{height:48px;width:80px;margin-bottom:5px}.script{font-size:32px}.step{bottom:8px}.letter-paper{font-size:15px;padding:10px}.eyebrow{margin-bottom:4px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body[data-scene=final] #ui{align-items:flex-end;justify-content:center;padding-bottom:max(55px,8vh);text-align:center}body[data-scene=final] .script{font-size:clamp(36px,5vw,72px)}
+@media(max-width:700px){body[data-scene=final] #ui{padding-bottom:55px}body[data-scene=final] .script{font-size:clamp(34px,9vw,52px)}}
+.wish-note{border:1px solid #caa76d80;background:#f7ddb319;border-radius:14px;padding:15px;margin:12px 0}.wish-note .copy{margin:6px 0;font-style:italic}</style>
+</head>
+<body>
+<canvas id="world" aria-label="An animated snowy Christmas world"></canvas><div id="veil"></div>
+<header id="top"><div class="brand"><i>✦</i><span id="brandText">Christmas storybook</span></div><button class="sound" id="sound" aria-pressed="false">♫ Sound on</button></header>
+<main id="ui"></main><div class="step" id="progress"></div><div class="hint" id="hint"></div><div class="loader" id="loader">Lighting the Christmas scene…</div>
+<script>
+// Edit all personal content here. No photos are needed.
+const CONFIG = {
+  recipient:'Xuan', sender:'Naresh',
+  invitation:'Tap to open your Christmas surprise',
+  letters:[
+    {title:'How it began',text:'Xuan, I still think about how we met on Threads and the conversations we shared. I didn’t know then how much you would come to mean to me.'},
+    {title:'What I love',text:'I love how you make me feel loved and how you always make me a priority. You make sure I’m okay, and you turn ordinary days into something special. When I overthink, you reassure me in the way I need, and it makes me so happy.'},
+    {title:'My promise',text:'This Christmas, I promise to be with you, to marry you, and to buy you everything you need. Wherever life takes us, I want to go there with you.'}
+  ],
+  gifts:['A little snow globe','A jar of wishes','Our star constellation'],
+  globeMessage:'A little winter world, made for you. Shake it and watch the snow dance.',
+  wishes:[
+    'I wish for more days where we can make each other smile.',
+    'I wish to keep showing you how much you mean to me.',
+    'I wish for a future together, wherever life takes us.'
+  ],
+  starsMessage:'Even among all the stars, I would choose you.',
+  finale:'Merry Christmas, Xuan. I love you.'
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), ui=$('ui');
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const btn=(label,fn,cls='primary')=>{const b=el('button',cls,label);b.type='button';b.addEventListener('click',fn);return b};
+let sceneName='intro', letterIndex=0, typedTimer=null, openedGifts=new Set(), activeGift=-1;
+let audioCtx=null, muted=false, musicTimer=null, noteIndex=0;
+// A newly composed, softly struck music-box sequence.
+const tune=[72,79,76,74,69,76,72,67,71,78,74,71,67,74,76,79,76,72,74,69,67,71,74,72];
+function tone(midi,when,volume){const f=440*Math.pow(2,(midi-69)/12);[1,2.01,3.99].forEach((h,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(volume*[1,.24,.08][i],when+.015);g.gain.exponentialRampToValueAtTime(.0001,when+1.25-i*.2);o.connect(g);g.connect(audioCtx.destination);o.start(when);o.stop(when+1.3)});}
+function startMusic(){if(muted)return;try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});if(!musicTimer){const tick=()=>{if(muted||audioCtx.state!=='running')return;let t=audioCtx.currentTime+.05;tone(tune[noteIndex%tune.length],t,.055);if(noteIndex%4===0)tone([48,57,53,55][Math.floor(noteIndex/4)%4],t,.023);noteIndex++};tick();musicTimer=setInterval(tick,530)}}catch(e){$('sound').textContent='Sound unavailable';$('sound').disabled=true}}
+function soundLabel(){$('sound').textContent=muted?'♫ Sound off':'♫ Sound on';$('sound').setAttribute('aria-pressed',String(muted))}
+document.addEventListener('pointerdown',startMusic,{once:true});document.addEventListener('keydown',startMusic,{once:true});
+$('sound').onclick=()=>{muted=!muted;soundLabel();if(muted){clearInterval(musicTimer);musicTimer=null;if(audioCtx)audioCtx.suspend().catch(()=>{})}else startMusic()};
+function progress(n,hint=''){const p=$('progress');p.replaceChildren(el('span','',`Chapter ${n} / 5`));const dots=el('span','dots');for(let i=1;i<=5;i++)dots.append(el('i','dot'+(i<=n?' on':'')));p.append(dots);$('hint').textContent=hint}
+function clearUI(name,center=false){clearInterval(typedTimer);typedTimer=null;sceneName=name;document.body.dataset.scene=name;ui.className=center?'center':'';ui.replaceChildren();const panel=el('section','panel');ui.append(panel);return panel}
+function heading(p,kicker,title,desc){p.append(el('p','eyebrow',kicker),el('h1','script',title));if(desc)p.append(el('p','copy',desc))}
+function intro(){const p=clearUI('intro');progress(1,'Tap the gift to begin');heading(p,'A story for you',`${CONFIG.recipient},`,CONFIG.invitation);p.append(btn('✦  Open your gift',()=>{burst();lidStart=clock;goWinter()}));setView('intro')}
+function goWinter(){const p=clearUI('winter');progress(2,'Drag to look around');heading(p,'A winter wonderland',`For ${CONFIG.recipient}`,'A little Christmas world, made just for you.');p.append(btn('Read your letters  →',()=>{letterIndex=0;showEnvelope()}));setView('winter')}
+function showEnvelope(){
+ const p=clearUI('letters',true);progress(3);p.classList.add('card');
+ const l=CONFIG.letters[letterIndex];p.append(el('p','eyebrow',`Letter ${letterIndex+1} of ${CONFIG.letters.length}`));
+ const env=btn('',open,'envelope');env.setAttribute('aria-label','Open letter');env.append(el('span','flap'),el('span','seal','♥'));
+ p.append(env,el('h1','script',l.title));const instruction=el('p','small','Tap the envelope to open it.');p.append(instruction);
+ setView('letters');
+ function open(){
+  if(env.classList.contains('opened'))return;
+  env.classList.add('opened');instruction.remove();
+  const paper=el('div','letter-paper');paper.hidden=true;p.append(paper);
+  const next=btn(letterIndex===CONFIG.letters.length-1?'Discover the gifts  →':'Next letter  →',()=>{if(letterIndex<CONFIG.letters.length-1){letterIndex++;showEnvelope()}else showGifts()});next.disabled=true;
+  const actions=el('div','actions');const skip=btn('Show full letter',finish,'quiet');actions.append(skip,next);p.append(actions);
+  let pos=0,finished=false;
+  function finish(){if(finished)return;finished=true;clearInterval(typedTimer);paper.hidden=false;paper.textContent=l.text;next.disabled=false;skip.remove()}
+  paper.addEventListener('click',finish);
+  setTimeout(()=>{if(!paper.isConnected||finished)return;paper.hidden=false;typedTimer=setInterval(()=>{pos++;paper.textContent=l.text.slice(0,pos);if(pos>=l.text.length)finish()},28)},650);
+ }
+}
+function showGifts(){activeGift=-1;const p=clearUI('gift');progress(4,'Tap a gift or choose below');p.classList.add('card');heading(p,'Under the tree','Three little gifts','Open each gift to discover what’s inside.');const choices=el('div','choices');CONFIG.gifts.forEach((g,i)=>{const b=btn(`${openedGifts.has(i)?'✓':'✦'}  ${g}`,()=>openGift(i),'choice'+(openedGifts.has(i)?' done':''));choices.append(b)});p.append(choices);const a=el('div','actions');const end=btn('Christmas finale  →',showFinal);end.disabled=openedGifts.size!==3;a.append(end);p.append(a);setView('gift')}
+let unboxing=false;
+function openGift(i){if(unboxing)return;unboxing=true;activeGift=i;openedGifts.add(i);giftStart=clock;burst();
+ setTimeout(()=>{unboxing=false;giftStart=-100;showGiftDetail(i)},850);
+}
+function showGiftDetail(i){
+ const p=clearUI('giftDetail');progress(4);p.classList.add('card');
+ p.append(el('p','eyebrow',`Gift ${i+1} of 3`),el('h1','script',CONFIG.gifts[i]));
+ if(i===0){
+  p.append(el('p','copy',CONFIG.globeMessage),btn('Shake the globe',()=>{globeShake=2.5;burst(0,1,0)}));setView('globe');
+ }else if(i===1){
+  let wish=0;const card=el('div','wish-note');const count=el('p','small');const message=el('p','copy');
+  function draw(){count.textContent=`Wish ${wish+1} of ${CONFIG.wishes.length}`;message.textContent=CONFIG.wishes[wish]}
+  card.append(count,message);p.append(card,btn('Next wish  →',()=>{wish=(wish+1)%CONFIG.wishes.length;draw();burst()}));draw();setView('wishes');
+ }else{
+  p.append(el('p','copy',CONFIG.starsMessage),btn('Make the stars sparkle',()=>{starPulse=2;burst(0,1.5,0)}));setView('constellation');
+ }
+ const actions=el('div','actions');actions.append(btn('←  All gifts',showGifts,'quiet'));p.append(actions);
+}
+function showFinal(){burst();const p=clearUI('final',true);progress(5);heading(p,'With all my love',CONFIG.finale,`Forever yours, ${CONFIG.sender}`);p.append(btn('↻  Replay',()=>{openedGifts.clear();letterIndex=0;activeGift=-1;intro()}));setView('final')}
+// Scene geometry and animation.
+if(!window.THREE){$('loader').hidden=true;const p=clearUI('error',true);p.classList.add('error');heading(p,'Connection needed','The story is waiting','Three.js could not load. Connect to the internet and reload this page.');p.append(btn('Reload',()=>location.reload()));return}
+const T=THREE, canvas=$('world');let renderer;
+try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){$('loader').hidden=true;const p=clearUI('error',true);p.classList.add('error');heading(p,'Display needed','WebGL unavailable','Please open this page in a browser with WebGL enabled.');return}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setClearColor(0x080f24);renderer.outputEncoding=T.sRGBEncoding;
+const world=new T.Scene();world.fog=new T.FogExp2(0x101c36,.025);
+const camera=new T.PerspectiveCamera(42,1,.1,120);const clockObj=new T.Clock();let clock=0,lidStart=-100,giftStart=-100,view='intro',dragX=0,dragY=0,lookX=0,lookY=0;
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+function mesh(g,c,opts={}){return new T.Mesh(g,new T.MeshStandardMaterial({color:c,roughness:.65,...opts}))}
+function place(parent,obj,x,y,z){parent.add(obj);obj.position.set(x,y,z);return obj}
+function ball(parent,r,c,x,y,z,opts={}){return place(parent,mesh(new T.SphereGeometry(r,16,12),c,opts),x,y,z)}
+const gold=0xe3ad58,red=0xa62e45,white=0xe8f2ff;
+world.add(new T.HemisphereLight(0xbcd9ff,0x645477,1.5));const warm=new T.PointLight(0xffce82,2.5,28);place(world,warm,1,5,4);const moonLight=new T.DirectionalLight(0xa9ccff,1.2);place(world,moonLight,-4,8,-5);
+let seed=173;function rand(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+const stars=[];for(let i=0;i<850;i++)stars.push((rand()-.5)*95,rand()*37-4,-18-rand()*45);const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(stars,3));world.add(new T.Points(sg,new T.PointsMaterial({color:0xffe3b7,size:.085,transparent:true,opacity:.85,fog:false})));
+const moon=ball(world,2.1,0xffe3ae,5,7,-15,{emissive:0xffc379,emissiveIntensity:1.1});const haloCanvas=document.createElement('canvas');haloCanvas.width=haloCanvas.height=128;const hc=haloCanvas.getContext('2d'),grad=hc.createRadialGradient(64,64,1,64,64,64);grad.addColorStop(0,'rgba(255,223,156,.65)');grad.addColorStop(.35,'rgba(255,197,120,.18)');grad.addColorStop(1,'rgba(255,190,100,0)');hc.fillStyle=grad;hc.fillRect(0,0,128,128);const glowTex=new T.CanvasTexture(haloCanvas);function glow(parent,x,y,z,size){const s=new T.Sprite(new T.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));place(parent,s,x,y,z);s.scale.set(size,size,1);return s}glow(world,5,7,-15.5,12);
+const ground=mesh(new T.CircleGeometry(65,64),0x94adc9);ground.rotation.x=-Math.PI/2;ground.position.y=-1.1;world.add(ground);
+const island=new T.Group();world.add(island);const base=mesh(new T.CylinderGeometry(5.1,5.6,.45,64),0xbfd4e7);place(island,base,0,-.87,0);const snowTop=mesh(new T.SphereGeometry(1,48,16),0xe3edfa);snowTop.scale.set(5.05,.23,5.05);place(island,snowTop,0,-.64,0);
+const tree=new T.Group();world.add(tree);tree.position.set(0,-.55,-1.5);place(tree,mesh(new T.CylinderGeometry(.22,.29,.9,10),0x70452d),0,.35,0);
+for(let i=0;i<5;i++){let r=1.65-i*.25,y=1.05+i*.74;place(tree,mesh(new T.ConeGeometry(r,1.85-i*.12,12),[0x155447,0x19604e,0x206651,0x27705a,0x307961][i]),0,y,0);const cap=mesh(new T.ConeGeometry(r*.72,1.13-i*.07,12),0xbcd8d4);place(tree,cap,0,y+.36,0)}
+const bulbs=[];for(let i=0;i<65;i++){const t=i/65,ang=t*Math.PI*12,r=1.56*(1-t)+.12,y=.65+t*3.75;const color=[0xffc45e,0xff7275,0xffe3a1][i%3];const b=ball(tree,.075,color,Math.cos(ang)*r,y,Math.sin(ang)*r,{emissive:color,emissiveIntensity:1.7});bulbs.push(b);if(i%3===0)glow(tree,b.position.x,y,b.position.z,.48)}
+for(let i=0;i<22;i++){let t=rand()*.83,a=rand()*Math.PI*2,r=1.55*(1-t);ball(tree,.11, i%2?gold:red,Math.cos(a)*r,.85+t*3.7,Math.sin(a)*r,{metalness:.45,roughness:.2})}
+function starShape(r){const s=new T.Shape();for(let i=0;i<10;i++){let a=Math.PI/2+i*Math.PI/5,rr=i%2?r*.43:r;let x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?s.lineTo(x,y):s.moveTo(x,y)}s.closePath();return s}
+const star=mesh(new T.ExtrudeGeometry(starShape(.34),{depth:.09,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}),gold,{emissive:0xe6a34e,emissiveIntensity:1});place(tree,star,0,4.65,0);glow(tree,0,4.65,0,1.45);
+function present(color,size){const group=new T.Group(),body=mesh(new T.BoxGeometry(size,size,size),color,{roughness:.32});place(group,body,0,size/2,0);const ribbon=mesh(new T.BoxGeometry(size*.18,size*1.012,size*1.012),gold,{metalness:.55,roughness:.25});place(group,ribbon,0,size/2,0);place(group,mesh(new T.BoxGeometry(size*1.012,size*1.012,size*.18),gold,{metalness:.55,roughness:.25}),0,size/2,0);const lid=new T.Group();place(group,lid,0,size,0);place(lid,mesh(new T.BoxGeometry(size*1.09,size*.18,size*1.09),color),0,0,0);place(lid,mesh(new T.BoxGeometry(size*.19,size*.19,size*1.1),gold,{metalness:.55}),0,0,0);place(lid,mesh(new T.BoxGeometry(size*1.1,size*.19,size*.19),gold,{metalness:.55}),0,0,0);for(let side of [-1,1]){const loop=mesh(new T.TorusGeometry(size*.19,size*.052,8,20),gold,{metalness:.6,roughness:.25});place(lid,loop,side*size*.15,size*.19,0);loop.scale.y=.66;loop.rotation.z=side*.35}ball(lid,size*.085,gold,0,size*.15,0);return {group,lid}}
+const hero=present(red,1.55);place(world,hero.group,0,-.5,0);const heroGlow=glow(hero.group,0,.75,0,4.4);heroGlow.material.opacity=.44;
+const gifts=[present(0xad3947,.72),present(0x316a68,.8),present(0x63456f,.7)];gifts.forEach((g,i)=>{place(world,g.group,(i-1)*1.15,-.48,.8+(i===1?.2:0));g.group.rotation.y=(i-1)*.15});
+// Three entirely procedural keepsakes.
+let globeShake=0,starPulse=0;
+const globe=new T.Group();place(world,globe,0,-.35,0);
+place(globe,mesh(new T.CylinderGeometry(1,1.12,.32,48),0x96384a,{metalness:.35}),0,.1,0);
+place(globe,mesh(new T.CylinderGeometry(1.04,1.04,.07,48),gold,{metalness:.65}),0,.28,0);
+const glass=mesh(new T.SphereGeometry(1,40,28),0xb4e5ff,{transparent:true,opacity:.19,roughness:.08,metalness:.18,depthWrite:false});place(globe,glass,0,1.15,0);
+const drift=mesh(new T.SphereGeometry(.88,24,12),0xe5f1ff);drift.scale.y=.2;place(globe,drift,0,.47,0);
+for(let i=0;i<3;i++)place(globe,mesh(new T.ConeGeometry(.49-i*.11,.7,10),0x28725b),0,.75+i*.28,0);
+const tinySnow=new T.Group();place(globe,tinySnow,0,1.15,0);
+for(let i=0;i<55;i++){const a=rand()*Math.PI*2,r=rand()*.77;ball(tinySnow,.018+rand()*.023,0xffffff,Math.cos(a)*r,(rand()-.5)*1.35,Math.sin(a)*r)}
+glow(globe,0,1.1,-.5,2.8);
+const jar=new T.Group();place(world,jar,0,-.35,0);
+const jarGlass=mesh(new T.CylinderGeometry(.75,.83,1.65,40),0xa8d9ff,{transparent:true,opacity:.23,roughness:.1,depthWrite:false});place(jar,jarGlass,0,.83,0);
+place(jar,mesh(new T.CylinderGeometry(.82,.82,.2,40),gold,{metalness:.6,roughness:.23}),0,1.7,0);
+place(jar,mesh(new T.CylinderGeometry(.82,.82,.07,40),gold,{metalness:.55}),0,.04,0);
+for(let i=0;i<7;i++){const a=i*2.4;const scroll=mesh(new T.CylinderGeometry(.13,.13,.88,12),[0xf4d5a0,0xf2a7aa,0xd8c4f0][i%3]);place(jar,scroll,Math.cos(a)*.4,.68+(i%2)*.2,Math.sin(a)*.4);scroll.rotation.z=Math.sin(a)*.4}
+glow(jar,0,.9,-.5,2.5);
+const constellation=new T.Group();place(world,constellation,0,1.15,0);
+const starNodes=[];for(let i=0;i<16;i++){const t=i/16*Math.PI*2;starNodes.push(V(16*Math.pow(Math.sin(t),3)*.07,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.07,0))}
+const lineGeo=new T.BufferGeometry().setFromPoints([...starNodes,starNodes[0]]);
+const lines=new T.Line(lineGeo,new T.LineBasicMaterial({color:0xffdb8d,transparent:true,opacity:.75}));constellation.add(lines);
+starNodes.forEach(v=>{const b=mesh(new T.OctahedronGeometry(.11),gold,{emissive:0xffbd60,emissiveIntensity:2});place(constellation,b,v.x,v.y,v.z);glow(constellation,v.x,v.y,v.z,.55)});
+const snowN=650,positions=new Float32Array(snowN*3),speeds=[];for(let i=0;i<snowN;i++){positions[i*3]=(rand()-.5)*26;positions[i*3+1]=rand()*15-2;positions[i*3+2]=(rand()-.5)*22;speeds.push(.45+rand()*.8)}const snowGeo=new T.BufferGeometry();snowGeo.setAttribute('position',new T.BufferAttribute(positions,3));const snow=new T.Points(snowGeo,new T.PointsMaterial({color:0xe2edff,size:.052,transparent:true,opacity:.85,depthWrite:false}));world.add(snow);
+const heartTargets=[];
+for(let i=0;i<snowN;i++){let t=i/snowN*Math.PI*2;let x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);heartTargets.push(V(x*.16+(rand()-.5)*.12,y*.16+1.6+(rand()-.5)*.12,(rand()-.5)*.35+1))}
+const sparks=[];function burst(x=0,y=1,z=0){for(let j=0;j<38;j++){const a=rand()*Math.PI*2,b=rand()*Math.PI;const o=ball(world,.025+rand()*.025,j%2?gold:0xff8993,x,y,z,{emissive:j%2?gold:0xff5566,emissiveIntensity:2});sparks.push({o,v:V(Math.cos(a)*Math.sin(b),Math.cos(b),Math.sin(a)*Math.sin(b)).multiplyScalar(1.2+rand()*2.4),life:1.3})}}
+function setView(v){view=v;dragX=dragY=0}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+let down=false,px=0,py=0,moved=0;const ray=new T.Raycaster(),pointer=new T.Vector2();canvas.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY;moved=0;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!down)return;let dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);dragX=Math.max(-2,Math.min(2,dragX+dx*.007));dragY=Math.max(-.7,Math.min(.7,dragY+dy*.005));px=e.clientX;py=e.clientY});canvas.addEventListener('pointerup',e=>{down=false;if(moved>12)return;pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(pointer,camera);if(view==='intro'&&ray.intersectObject(hero.group,true).length){burst();lidStart=clock;goWinter()}else if(view==='gift'){for(let i=0;i<3;i++)if(ray.intersectObject(gifts[i].group,true).length){openGift(i);break}}});canvas.addEventListener('pointercancel',()=>down=false);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let finalBurst=0;
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clockObj.getDelta(),.045);clock+=dt;const mobile=innerWidth<=700;hero.group.visible=view==='intro'||clock-lidStart<1.8;hero.lid.position.y=1.55+Math.min(Math.max(0,clock-lidStart)*3,4);hero.lid.rotation.z=Math.min(Math.max(0,clock-lidStart)*2,2);if(view==='intro'){hero.lid.position.y=1.55;hero.lid.rotation.z=0;hero.group.rotation.y=.23+Math.sin(clock*.7)*.09}
+tree.visible=!['intro','globe','wishes','constellation'].includes(view);island.visible=true;gifts.forEach((g,i)=>{g.group.visible=view==='gift';const age=i===activeGift?Math.max(0,clock-giftStart):0;const opening=giftStart>-99?Math.min(1,age*2):0;g.lid.position.y=[.72,.8,.7][i]+opening*.95;g.lid.rotation.z=opening*.9});globe.visible=view==='globe';jar.visible=view==='wishes';constellation.visible=view==='constellation';
+globeShake=Math.max(0,globeShake-dt);tinySnow.rotation.y+=dt*(.35+globeShake*8);tinySnow.rotation.z=Math.sin(clock*2)*globeShake*.18;
+jar.rotation.y=Math.sin(clock*.8)*.18;starPulse=Math.max(0,starPulse-dt);constellation.rotation.y=Math.sin(clock*.7)*.2;constellation.scale.setScalar(1+Math.sin(clock*8)*starPulse*.035);bulbs.forEach((b,i)=>b.material.emissiveIntensity=1.3+.65*Math.sin(clock*2+i*1.7));
+for(let i=0;i<snowN;i++){let j=i*3;if(view==='final'){const h=heartTargets[i];positions[j]+=(h.x-positions[j])*Math.min(1,dt*1.8);positions[j+1]+=(h.y-positions[j+1])*Math.min(1,dt*1.8);positions[j+2]+=(h.z-positions[j+2])*Math.min(1,dt*1.8)}else{positions[j]+=Math.sin(clock*.6+i)*dt*.12;positions[j+1]-=dt*speeds[i];if(positions[j+1]<-1.8){positions[j+1]=13;positions[j]=(rand()-.5)*26}}}snowGeo.attributes.position.needsUpdate=true;
+if(view==='final'&&clock>finalBurst){burst((rand()-.5)*8,2+rand()*3,-2);finalBurst=clock+2.4}for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.life-=dt;s.o.position.addScaledVector(s.v,dt);s.v.y-=dt*1.1;s.o.scale.setScalar(Math.max(.01,s.life));if(s.life<=0){world.remove(s.o);s.o.geometry.dispose();s.o.material.dispose();sparks.splice(i,1)}}
+let pos,target;if(view==='intro'){pos=mobile?V(0,1.5,6.7):V(3,1.8,7.8);target=mobile?V(0,-.45,0):V(-1.9,.55,0)}else if(['globe','wishes','constellation'].includes(view)){pos=mobile?V(0,2,7):V(3,2.8,8);target=mobile?V(0,-.2,0):V(-1.8,1,0)}else if(view==='final'){pos=V(0,2.4,11);target=mobile?V(0,.25,0):V(0,.35,0)}else{pos=mobile?V(0,2.5,12):V(5,3.1,11);target=mobile?V(0,1.0,-1):V(-1.7,1.5,-1)}
+lookX+=(dragX-lookX)*Math.min(1,dt*3);lookY+=(dragY-lookY)*Math.min(1,dt*3);pos.x+=Math.sin(lookX)*2.3;pos.y+=lookY*1.4;camera.position.lerp(pos,reduced?1:Math.min(1,dt*2.7));camera.lookAt(target);renderer.render(world,camera)}
+intro();$('loader').hidden=true;animate();
+})();
+</script>
+</body>
+</html>
+
